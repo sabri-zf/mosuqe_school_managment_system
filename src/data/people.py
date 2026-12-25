@@ -29,7 +29,7 @@ class ClsPeople(rep.repository):
         
         listofPerson:list[p] = []
         for row in selectedRows:    
-            listofPerson.append(p(F_name=row[1],L_name=row[2],BOD=row[3]))
+            listofPerson.append(p(f_name=row[1],l_name=row[2],BOD=row[3]))
         
         return listofPerson
 
@@ -41,7 +41,7 @@ class ClsPeople(rep.repository):
         print(result)
         if result == None : return None
         
-        return p(F_name= result[1],L_name=result[2],BOD= result[3])
+        return p(f_name= result[1],l_name=result[2],BOD= result[3])
 
     def updateAsync(self,id: int,data:p):
         databaseName:str = getDatabasePath()

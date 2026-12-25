@@ -13,6 +13,15 @@ def getAllStudentAsync()-> tuple:
     
     return listofStudent
 
+@router.get('/info',tags=['Student'],status_code=status.HTTP_200_OK)
+def getAllStudentsInfo()->tuple:
+    studentInfo = ss().readStudnetsInfoAsync()
+    
+    if studentInfo is None :
+        raise HTTPException(status.HTTP_404_NOT_FOUND,{'details':"data not found"})
+    
+    return studentInfo
+
 @router.get('/find',status_code=status.HTTP_200_OK,name="Find a studnet by id",tags=['Student'])
 def findStudnetAsync(id: int):
     if id <=0 : 

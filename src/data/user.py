@@ -13,24 +13,24 @@ class clsUser(rep.repository):
             colums:dict = {
                 "id" : "integer primary key autoincrement",
                 "personId":"integer references people(id)",
-                'username': "text not null",
-                'password': 'text not null',
-                'Role': 'text not null',
+                'username': "text null",
+                'password': 'text null',
+                'role': 'text not null',
                 'active': 'integer not null default 1'
             }
             createTable(databaseName,'users',colums)
         
         return insertInTO(databaseName,'users',data)
 
-    def readAllAsync(self)-> tuple[u]:
+    def readAllAsync(self)-> tuple:
         databaseName:str= getDatabasePath()
         selectedRows = selectFrom(databaseName,'users',())
     
         if selectedRows == () or selectedRows == None : return None
         
-        listofUser:list[u] = []
+        listofUser:list = []
         for row in selectedRows:    
-                listofUser.append(u(personId=row[1],username=row[2],password=row[3],Role=row[4],active=row[5]))
+                listofUser.append(u(personId=row[1],username=row[2],password=row[3],role=row[4],active=bool(row[5])))
             
         return listofUser
 

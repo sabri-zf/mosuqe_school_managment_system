@@ -23,4 +23,6 @@ class Studnet(rep.repository):
         if id <= 0 : return None
         return  cls().deleteAsync(id)
 
-    
+    def readStudnetsInfoAsync(self)-> tuple:
+        
+        return cls().readStudentInfoAsync()

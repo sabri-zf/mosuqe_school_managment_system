@@ -26,6 +26,16 @@ def getAllTeachersAsync():
     return result
 
 
+@router.get('/info',tags=['Teacher'],status_code=status.HTTP_200_OK)
+def getAllTeachersInfo():
+    teachersInfo = cls().readteachersInfoAsync()
+        
+    if teachersInfo is None :
+        raise HTTPException(status.HTTP_404_NOT_FOUND,{'details':"data not found"})
+    
+    return teachersInfo
+
+
 @router.post(
     '/create',
     status_code=status.HTTP_201_CREATED,

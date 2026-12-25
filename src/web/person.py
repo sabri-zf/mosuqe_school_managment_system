@@ -19,10 +19,10 @@ def getPeopleAsync():
 def createNewPersonAsync(personInfo: Person):
     result = p().createAsync(dict(personInfo))
 
-    if result:
-        return {'status_code': 200,'reason_verb':'OK','message':'delete person has been done successfully'} 
+    if not result:
+        raise HTTPException(status.HTTP_500_INTERNAL_SERVER_ERROR,"Erro occurred on system")
     
-    return {'status_code': 500,'reason_verb':'fail','message':"delete person hasn't been done successfully"} 
+    return {'details':"add a new person has been done successfully"} 
 
 @router.get('/find/{id}',tags=['People'],status_code= status.HTTP_200_OK,response_model= Person)
 def findPersonAsync(id:int):

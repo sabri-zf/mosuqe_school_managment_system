@@ -4,5 +4,5 @@ class User(BaseModel):
     personId:int
     username:str
     password:str
-    Role:str
+    role:str
     active:bool

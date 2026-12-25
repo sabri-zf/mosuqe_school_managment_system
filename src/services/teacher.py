@@ -1,5 +1,5 @@
 
-from data.techer import clsTecher as cls
+from data.teacher import clsTecher as cls
 import data.interfaces.repo as rep
 
 
@@ -22,5 +22,6 @@ class Teacher(rep.repository):
         if id <= 0 : return False
         return  cls().deleteAsync(id)
 
-
+    def readteachersInfoAsync(self):
+        return cls().readTeachersInfoAsync()
 

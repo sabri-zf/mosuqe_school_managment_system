@@ -2,6 +2,8 @@ import sqlite3 as sql
 from os import path
 from typing import Any
 
+from io import StringIO as string
+
 def __IsDataBaseExist(databaseName:str)-> bool:
     
     if databaseName == '' or databaseName == None : return False
@@ -20,6 +22,44 @@ def columsHandler(data: dict):
     print(colums)
         
     return colums
+
+def coulumnsJoinHandler(table1: tuple,table2: tuple)->str:
+    
+    # using the buffer stringIO in the memeory efficient better than standard str
+    columns:string = string()
+    
+    for column in table1:
+        columns.write(f't1.{column},')
+    
+    for column in table2:
+        columns.write(f't2.{column},')
+    
+    result = columns.getvalue()
+    result:str = result.removesuffix(",")
+    columns.close()
+    
+    return result
+
+def coulumnsJoin_3_Handler(table1: tuple,table2: tuple,table3: tuple)->str:
+    
+    # using the buffer stringIO in the memeory efficient better than standard str
+    columns:string = string()
+    
+    for column in table1:
+        columns.write(f't1.{column},')
+    
+    for column in table2:
+        columns.write(f't2.{column},')
+        
+    for column in table3:
+        columns.write(f't3.{column},')
+    
+    result = columns.getvalue()
+    result:str = result.removesuffix(",")
+    columns.close()
+    
+    return result
+
 
 def updateColumsHandler(data):
     
@@ -65,14 +105,32 @@ def querySelectBulider(tableName: str,selectedNumber: int,clause: str,colums: st
     
     return query
 
-def queryJoinBulider(tableName1: str,tableName2: str,joinType: str,condition: str,selectedNumber: int = 0) -> str:
+def queryJoinBulider(tableName1: str,tableName2: str,joinType: str,colums:str,condition: str,selectedNumber: int = 0) -> str:
 
-    query = f'select * from {tableName1} '
-    query += f'{joinType} join {tableName2} '
+    query = f'select {colums} from {tableName1} as t1 '
+    query += f'{joinType} join {tableName2} as t2 '
     query += f'on {condition} '
 
-    if selectedNumber != 0:
+    if selectedNumber > 0:
         query += f'limit {selectedNumber} '
+
+    return query
+
+
+def queryJoin_3_Bulider(tableName1: str,tableName2: str,tableName3: str,joinType: str,colums:str,condition1: str,condition2: str,selectedNumber: int = 0) -> str:
+
+    buffer:string = string()
+    
+    buffer.write(f'select {colums} from {tableName1} as t1 ')
+    buffer.write(f'{joinType} join {tableName2} as t2 on {condition1}')
+    buffer.write(f' {joinType} join {tableName3} as t3 on {condition2}')
+
+    if selectedNumber > 0:
+        buffer.write(f'limit {selectedNumber}')
+    
+    query:str = buffer.getvalue()
+    
+    buffer.close()
 
     return query
 
@@ -153,13 +211,15 @@ def deleteTo(databaseName:str,tableName: str,whereCondition: str)-> bool:
 
 ## DQL
 
-def JoinTable(databaseName: str, tableName1: str, tableName2: str,joinType: str, condition: str, selectedNumber: int = 0) -> tuple:
+def joinTable(databaseName: str, tableName1: str, tableName2: str,joinType: str,elementTable1: tuple,elementsTable2: tuple,condition: str, selectedNumber: int = 0) -> tuple | None:
 
     try:
         conn = sql.Connection(databaseName)
         curr = conn.cursor()
 
-        query = queryJoinBulider(tableName1, tableName2, joinType, condition, selectedNumber)
+        colums = coulumnsJoinHandler(elementTable1,elementsTable2) if len(elementTable1) > 0 else '*'
+
+        query = queryJoinBulider(tableName1, tableName2, joinType,colums, condition, selectedNumber)
 
         print(query)
         curr.execute(query)
@@ -172,7 +232,39 @@ def JoinTable(databaseName: str, tableName1: str, tableName2: str,joinType: str,
         else:
             return tuple(curr.fetchall())
 
-    except sql.OperationalError:
+    except sql.OperationalError as ex:
+        print(ex.args)
+        print("Error occurred on system JoinTable")
+        return None
+
+    finally:
+        conn.close()
+
+    return ()
+
+def join_3_Tables(databaseName: str, tableName1: str, tableName2: str,tableName3: str,joinType: str,elementsTable1: tuple,elementsTable2: tuple,elementsTable3: tuple, condition1: str,condition2: str, selectedNumber: int = 0) -> tuple | None:
+
+    try:
+        conn = sql.Connection(databaseName)
+        curr = conn.cursor()
+
+        colums = coulumnsJoin_3_Handler(elementsTable1,elementsTable2,elementsTable3) if len(elementsTable1) > 0 or len(elementsTable2) > 0 or len(elementsTable2) > 0 or len(elementsTable3)  else '*'
+
+        query = queryJoin_3_Bulider(tableName1, tableName2,tableName3, joinType,colums, condition1,condition2, selectedNumber)
+
+        print(query)
+        curr.execute(query)
+                
+        conn.commit()
+
+        if selectedNumber > 0:
+            result = curr.fetchone()
+            return None if result == None else result
+        else:
+            return tuple(curr.fetchall())
+
+    except sql.OperationalError as ex:
+        print(ex.args)
         print("Error occurred on system JoinTable")
         return None
 
