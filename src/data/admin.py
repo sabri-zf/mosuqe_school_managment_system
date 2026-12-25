@@ -46,4 +46,5 @@ class clsAdmin(rep.repository):
     def deleteAsync(self, id:int)-> bool:
        databaseName:str = getDatabasePath()
        return deleteTo(databaseName,'admin',f'id ={id}')
+    
        

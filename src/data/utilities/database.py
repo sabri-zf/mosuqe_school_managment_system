@@ -65,6 +65,18 @@ def querySelectBulider(tableName: str,selectedNumber: int,clause: str,colums: st
     
     return query
 
+def queryJoinBulider(tableName1: str,tableName2: str,joinType: str,condition: str,selectedNumber: int = 0) -> str:
+
+    query = f'select * from {tableName1} '
+    query += f'{joinType} join {tableName2} '
+    query += f'on {condition} '
+
+    if selectedNumber != 0:
+        query += f'limit {selectedNumber} '
+
+    return query
+
+
 def queryUpdateBuilder(tableName:str,colums:str, filterType: str)-> str:
     
     return f'update {tableName} set {colums} where {filterType} '
@@ -140,6 +152,35 @@ def deleteTo(databaseName:str,tableName: str,whereCondition: str)-> bool:
     return False
 
 ## DQL
+
+def JoinTable(databaseName: str, tableName1: str, tableName2: str,joinType: str, condition: str, selectedNumber: int = 0) -> tuple:
+
+    try:
+        conn = sql.Connection(databaseName)
+        curr = conn.cursor()
+
+        query = queryJoinBulider(tableName1, tableName2, joinType, condition, selectedNumber)
+
+        print(query)
+        curr.execute(query)
+                
+        conn.commit()
+
+        if selectedNumber > 0:
+            result = curr.fetchone()
+            return None if result == None else result
+        else:
+            return tuple(curr.fetchall())
+
+    except sql.OperationalError:
+        print("Error occurred on system JoinTable")
+        return None
+
+    finally:
+        conn.close()
+
+    return ()
+
 def selectFrom(databaseName: str,tableName: str,selectedElement: tuple,clause: str= '',selectedNumber: int=0)-> tuple:
     """ 
     this function responsible for select items from a spscific table
@@ -175,7 +216,7 @@ def selectFrom(databaseName: str,tableName: str,selectedElement: tuple,clause: s
     
     except sql.OperationalError:
         print("error ouccurres on system selectFrom")
-        return None
+        return None   
     finally:
         conn.close()
     
