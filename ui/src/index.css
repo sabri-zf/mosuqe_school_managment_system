@@ -1,0 +1,64 @@
+@import url('./css/typeface.css');
+
+* {
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  font-family: 'Tajawal-regular' sans-serif;
+
+  /* brand color */
+  --primary-color: #208031;
+  --secondary-color: #C6BE59;
+
+  /* background */
+  --darkness-bg: #1E1E1E;
+  --lightness-bg: #F0F5F1;
+
+  /* text colors */
+  --lightness-primary-text: #141F16;
+  --lightness-secondary-text: #141f16bf;
+  --lightness-secondary-text: #141f1680;
+
+  --darkness-primary-text: #E5E1B3;
+  --darkness-secondary-text: #F2F0D9;
+
+  /* notification colors */
+  --success-color: #3CD797;
+  --woraing-color: #FE900F;
+  --detection-color: #FE2712;
+
+  /* text font size */
+  --text-font-size: 1rem;
+  --ratio: 1.6;
+  --fs-heading-five: calc(1rem + 2pt);
+  --fs-heading-four: calc(1rem + 6pt);
+  --fs-heading-three: calc(1rem + 10pt);
+  --fs-heading-two: calc(1rem + 18pt);
+  --fs-heading-one: calc(1rem + 26pt);
+
+  /* measurement */
+  --space-0-5: 0.25rem;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 2.5rem;
+}
+
+html {
+  background-color: var(--lightness-bg);
+}
+
+h1 {
+  font-size: var(--fs-heading-one);
+  font-family: 'Tajawal-bold';
+}
+
+h2 {
+  font-size: var(--fs-heading-two);
+  font-family: 'Tajawal-meduim';
+}
+
+.app-container {
+  margin-inline: calc(var(--space-5) * 2);
+}

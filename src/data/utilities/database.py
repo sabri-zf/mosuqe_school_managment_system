@@ -43,6 +43,10 @@ def coulumnsJoinHandler(table1: tuple,table2: tuple)->str:
 def coulumnsJoin_3_Handler(table1: tuple,table2: tuple,table3: tuple)->str:
     
     # using the buffer stringIO in the memeory efficient better than standard str
+    # is a built-in Python class that creates an in-memory text stream, allowing 
+    # you to treat a regular string just like a file without reading from or writing to disk
+    # String building. Efficiently assemble large strings from many small chunks in memory better than str data type
+    
     columns:string = string()
     
     for column in table1:
