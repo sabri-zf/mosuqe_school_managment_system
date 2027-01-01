@@ -58,6 +58,6 @@ class clsTecher(rep.repository):
         
         listofStudnet:list[teacherDto] = []
         for row in operation:    
-                listofStudnet.append(teacherDto(username= row[0],role=row[1],active=row[2],f_name=row[3],l_name=row[4],BOD=row[4],educationLevel=row[5],rank=row[6]))
+                listofStudnet.append(teacherDto(username= row[0],role=row[1],active=row[2],f_name=row[3],l_name=row[4],BOD=row[5],educationLevel=row[6],rank=row[7]))
             
         return tuple(listofStudnet)

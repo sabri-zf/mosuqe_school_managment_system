@@ -1,8 +1,8 @@
 import data.interfaces.repo as rep
-from data.utilities.database import insertInTO,createTable,isTableExists,selectFrom,updateTo,deleteTo
+from data.utilities.database import insertInTO,createTable,isTableExists,selectFrom,updateTo,deleteTo,joinTable
 from data.utilities.readJsonData import getDatabasePath
 from model.parent import Parent as p
-
+from model.dataMapping.responseParentDto import ParentResponseDto as ParentDto
 class clsParent(rep.repository):
 
     
@@ -46,4 +46,16 @@ class clsParent(rep.repository):
     def deleteAsync(self, id:int)-> bool:
        databaseName:str = getDatabasePath()
        return deleteTo(databaseName,'parents',f'id ={id}')
-       
+
+    def readParentInfoAsync(self)-> tuple:
+        databaseName:str= getDatabasePath()
+        
+        operation = joinTable(databaseName,'parent','people','inner',('',),('f_name','l_name','BOD'),'t2.id = t1.personId')
+        
+        if operation is None : return None
+        
+        listofStudnet:list[ParentDto] = []
+        for row in operation:    
+                listofStudnet.append(ParentDto(f_name=row[0],l_name=row[1],BOD=row[2]))
+            
+        return tuple(listofStudnet)   

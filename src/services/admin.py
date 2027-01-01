@@ -22,5 +22,8 @@ class Admin(rep.repository):
         if id <= 0 : return False
         return  cls().deleteAsync(id)
 
+    def readAdminInfoAsync(self):
+        return cls().readAdminInfoAsync()
+
 
 

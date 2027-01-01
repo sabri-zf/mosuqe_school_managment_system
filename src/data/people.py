@@ -50,6 +50,4 @@ class ClsPeople(rep.repository):
     def deleteAsync(self, id:int)-> bool:
         databaseName:str = getDatabasePath()
         return deleteTo(databaseName,'people',f'id ={id}')
-
-
-
+    
