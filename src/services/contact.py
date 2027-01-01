@@ -21,6 +21,7 @@ class Contact(rep.repository):
     def deleteAsync(self,id:int):
         if id <= 0 : return False
         return  cls().deleteAsync(id)
-
+    def readContactInfoAsync(self):
+        return cls().readContactInfoAsync()
 
 

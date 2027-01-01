@@ -21,6 +21,8 @@ class Parent(rep.repository):
     def deleteAsync(self,id:int):
         if id <= 0 : return False
         return  p().deleteAsync(id)
+    def readParentInfoAsync(self):
+        return p().readParentInfoAsync()
 
 
 

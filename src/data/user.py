@@ -1,7 +1,8 @@
 import data.interfaces.repo as rep
-from data.utilities.database import insertInTO,createTable,isTableExists,selectFrom,updateTo,deleteTo
+from data.utilities.database import insertInTO,createTable,isTableExists,selectFrom,updateTo,deleteTo,joinTable
 from data.utilities.readJsonData import getDatabasePath
 from model.user import User as u
+from model.dataMapping.responseUserDto import UserResponseDto as UserDto
 
 class clsUser(rep.repository):
 
@@ -49,4 +50,15 @@ class clsUser(rep.repository):
     def deleteAsync(self, id:int)-> bool:
        databaseName:str = getDatabasePath()
        return deleteTo(databaseName,'users',f'id ={id}')
+
+    def readUserInfoAsync(self)-> tuple:
+       databaseName:str= getDatabasePath()
        
+       operation = joinTable(databaseName,'students','people','inner',('educationLevel','active'),('f_name','l_name','BOD'),'t2.id = t1.personId')
+       
+       if operation is None : return None
+       
+       listofStudnet:list[UserDto] = []
+       for row in operation:    
+                listofStudnet.append(UserDto(username= row[0],role=row[1],active=row[2],f_name=row[3],l_name=row[4],BOD=row[5]))           
+       return tuple(listofStudnet)   

@@ -1,8 +1,8 @@
 import data.interfaces.repo as rep
-from data.utilities.database import insertInTO,createTable,isTableExists,selectFrom,updateTo,deleteTo
+from data.utilities.database import insertInTO,createTable,isTableExists,selectFrom,updateTo,deleteTo,join_3_Tables
 from data.utilities.readJsonData import getDatabasePath
 from model.admin import Admin as A
-
+from model.dataMapping.responseAdminDto import AdminResponseDto as AdminDto
 class clsAdmin(rep.repository):
 
     def createAsync(self,data: dict):
@@ -47,4 +47,15 @@ class clsAdmin(rep.repository):
        databaseName:str = getDatabasePath()
        return deleteTo(databaseName,'admin',f'id ={id}')
     
+    def readAdminInfoAsync(self):
+       databaseName:str= getDatabasePath()
+               
+       operation = join_3_Tables(databaseName,'admin','people','users','inner',('educationLevel',),('f_name','l_name','BOD'),('username','role','active'),'t2.id = t1.personId','t3.id = t1.userId')
        
+       if operation is None : return None
+       
+       listofStudnet:list[AdminDto] = []
+       for row in operation:    
+               listofStudnet.append(AdminDto(username= row[0],role=row[1],active=row[2],f_name=row[3],l_name=row[4],BOD=row[4],educationLevel=row[5]))
+           
+       return tuple(listofStudnet)   

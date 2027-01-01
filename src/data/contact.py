@@ -1,8 +1,8 @@
 import data.interfaces.repo as rep
-from data.utilities.database import insertInTO,createTable,isTableExists,selectFrom,updateTo,deleteTo
+from data.utilities.database import insertInTO,createTable,isTableExists,selectFrom,updateTo,deleteTo,joinTable
 from data.utilities.readJsonData import getDatabasePath
 from model.contact import Contact as c
-
+from model.dataMapping.responseContactDto import ContactResponseDto as ContactDto
 class clsContact(rep.repository):
 
     
@@ -51,4 +51,16 @@ class clsContact(rep.repository):
     def deleteAsync(self, id:int)-> bool:
        databaseName:str = getDatabasePath()
        return deleteTo(databaseName,'contact',f'id ={id}')
-       
+    
+    def readContactInfoAsync(self)-> tuple:
+        databaseName:str= getDatabasePath()
+        
+        operation = joinTable(databaseName,'contact','people','inner',('email','phoneNumber','address'),('f_name','l_name','BOD'),'t2.id = t1.personId')
+        
+        if operation is None : return None
+        
+        listofStudnet:list[ContactDto] = []
+        for row in operation:    
+                listofStudnet.append(ContactDto(educationLevel= row[0],active=bool(row[1]),f_name=row[2],l_name=row[3],BOD=row[4]))
+            
+        return tuple(listofStudnet)   

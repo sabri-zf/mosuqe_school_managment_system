@@ -22,5 +22,7 @@ class User(rep.repository):
         if id <= 0 : return False
         return  cls().deleteAsync(id)
 
+    def readUserInfoAsync(self):
+        return cls().readUserInfoAsync()
 
 
